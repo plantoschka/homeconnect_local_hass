@@ -108,6 +108,24 @@ def generate_oven_event(appliance: HomeAppliance) -> EntityDescriptions:
                     entity=entity,
                 )
             )
+        for event, key in (
+            ("InsertFoodNow", "insert_food_now"),
+            ("TurnFoodNow", "turn_food_now"),
+            ("TurnJointNow", "turn_joint_now"),
+        ):
+            entity = f"Cooking.Oven.Event.Cavity.{group[0]}.{event}"
+            if entity in appliance.entities:
+                descriptions["binary_sensor"].append(
+                    HCBinarySensorEntityDescription(
+                        key=f"binary_sensor_oven_{key}_{group[0]}",
+                        translation_key=f"binary_sensor_oven_{key}",
+                        translation_placeholders={"group_name": group_name},
+                        entity=entity,
+                        value_on={"Present", "Confirmed"},
+                        value_off={"Off"},
+                    )
+                )
+
         descriptions["event"].append(
             HCEventEntityDescription(
                 key=f"event_oven_cavity_{group[0]}",

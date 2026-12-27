@@ -239,6 +239,15 @@
       }
     },
     "binary_sensor": {
+      "binary_sensor_oven_insert_food_now": {
+        "name": "Insert food now{group_name}"
+      },
+      "binary_sensor_oven_turn_food_now": {
+        "name": "Turn food now{group_name}"
+      },
+      "binary_sensor_oven_turn_joint_now": {
+        "name": "Turn joint now{group_name}"
+      },
       "connection": {
         "name": "Connection"
       },

@@ -211,6 +211,15 @@
       }
     },
     "binary_sensor": {
+      "binary_sensor_oven_insert_food_now": {
+        "name": "Speise jetzt einschieben{group_name}"
+      },
+      "binary_sensor_oven_turn_food_now": {
+        "name": "Speise jetzt wenden{group_name}"
+      },
+      "binary_sensor_oven_turn_joint_now": {
+        "name": "Braten jetzt wenden{group_name}"
+      },
       "connection": {
         "name": "Verbindung"
       },
