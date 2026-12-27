@@ -905,6 +905,9 @@
           "full": "Voll"
         }
       },
+      "sensor_error_codes": {
+        "name": "Fehlercodes"
+      },
       "sensor_salt": {
         "name": "Salz",
         "state": {

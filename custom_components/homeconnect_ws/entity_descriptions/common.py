@@ -41,6 +41,20 @@ from .descriptions_definitions import (
 
 if TYPE_CHECKING:
     from homeconnect_websocket import HomeAppliance
+    from homeconnect_websocket.entities import Entity as HcEntity
+
+
+def _error_codes(entity: HcEntity) -> list | None:
+    """Return reported codes, distinguishing a missing reading from an empty list."""
+    if not isinstance(entity.value, dict):
+        return None
+    codes = entity.value.get("list")
+    return codes if isinstance(codes, list) else None
+
+
+def _error_count(entity: HcEntity) -> int | None:
+    codes = _error_codes(entity)
+    return len(codes) if codes is not None else None
 
 
 POWER_SWITCH_VALUE_MAPINGS = (
@@ -317,6 +331,19 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         generate_temperature_unit,
     ],
     "sensor": [
+        HCSensorEntityDescription(
+            key="sensor_error_codes",
+            entity="BSH.Common.Status.ErrorCodesList",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            value_fn=_error_count,
+            extra_attributes=[
+                {
+                    "name": "codes",
+                    "entity": "BSH.Common.Status.ErrorCodesList",
+                    "value_fn": _error_codes,
+                }
+            ],
+        ),
         HCSensorEntityDescription(
             key="sensor_remaining_program_time",
             entity="BSH.Common.Option.RemainingProgramTime",

@@ -28,7 +28,7 @@ class ExtraAttributeDict(TypedDict):
 
     name: str
     entity: str
-    value_fn: NotRequired[Callable[[HcEntity], StateType]]
+    value_fn: NotRequired[Callable[[HcEntity], StateType | list]]
 
 
 class HCEntityDescription(EntityDescription, frozen_or_thawed=True):
@@ -66,6 +66,7 @@ class HCSensorEntityDescription(
 
     available_access: tuple[Access] = (Access.READ, Access.READ_WRITE)
     has_state_translation: bool = False
+    value_fn: Callable[[HcEntity], StateType] | None = None
     mapping: dict[str, str] = None
 
 

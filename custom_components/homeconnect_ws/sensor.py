@@ -18,6 +18,7 @@ _LOGGER = logging.getLogger(__name__)
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.entity_platform import AddEntitiesCallback
+    from homeassistant.helpers.typing import StateType
 
     from . import HCConfigEntry, HCData
     from .entity_descriptions.descriptions_definitions import HCSensorEntityDescription
@@ -62,9 +63,11 @@ class HCSensor(HCEntity, SensorEntity):
                 self._attr_options = [str(value) for value in self._entity.enum.values()]
 
     @property
-    def native_value(self) -> int | float | str:
+    def native_value(self) -> StateType:
         if self._entity.value is None:
             return None
+        if self.entity_description.value_fn is not None:
+            return self.entity_description.value_fn(self._entity)
         if self._entity.enum and self.entity_description.has_state_translation:
             return str(self._entity.value).lower()
         return self._entity.value

@@ -1437,6 +1437,9 @@
           "full": "Full"
         }
       },
+      "sensor_error_codes": {
+        "name": "Error codes"
+      },
       "sensor_salt": {
         "name": "Salt",
         "state": {
