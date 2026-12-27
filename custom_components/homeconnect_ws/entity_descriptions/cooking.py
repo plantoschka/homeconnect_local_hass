@@ -136,6 +136,24 @@ def generate_oven_event(appliance: HomeAppliance) -> EntityDescriptions:
     return descriptions
 
 
+def generate_oven_lights(appliance: HomeAppliance) -> EntityDescriptions:
+    """Expose the power setting of each oven cavity light."""
+    pattern = re.compile(r"^Cooking\.Oven\.Setting\.Light\.Cavity\.([0-9]+)\.Power$")
+    groups = get_groups_from_regex(appliance, pattern)
+    descriptions = EntityDescriptions(light=[])
+    for (cavity,) in sorted(groups):
+        group_name = f" {int(cavity)}" if len(groups) > 1 else ""
+        descriptions["light"].append(
+            HCLightEntityDescription(
+                key=f"light_oven_cavity_{cavity}",
+                translation_key="light_oven_cavity",
+                translation_placeholders={"group_name": group_name},
+                entity=f"Cooking.Oven.Setting.Light.Cavity.{cavity}.Power",
+            )
+        )
+    return descriptions
+
+
 def generate_oven_settings(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Oven status descriptions."""
     pattern = re.compile(r"^Cooking\.Oven\.Setting\.Cavity\.([0-9]*)\..*$")
@@ -456,6 +474,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         generate_hob_zones,
         generate_oven_event,
         generate_oven_settings,
+        generate_oven_lights,
     ],
     "number": [
         HCNumberEntityDescription(
